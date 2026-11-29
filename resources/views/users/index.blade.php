@@ -18,7 +18,7 @@
         </div>
     @endif
 
-    <div class="table-responsive">
+    <div class="table-responsive mb-5">
         <table class="table table-striped">
             <thead class="table-dark">
                 <tr>
@@ -59,8 +59,8 @@
         </table>
     </div>
 
-    <div class="d-flex justify-content-center">
-        {{ $users->links() }}
+    <div class="d-flex justify-content-center mt-4">
+        {{ $users->links('vendor.pagination.custom') }}
     </div>
 </div>
 @endsection

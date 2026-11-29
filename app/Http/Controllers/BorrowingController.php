@@ -70,4 +70,15 @@ class BorrowingController extends Controller
 
         return redirect()->route('borrowings.index')->with('success', 'Pengembalian buku berhasil dicatat.');
     }
+
+    public function destroy(Borrowing $borrowing)
+    {
+        if ($borrowing->status !== 'returned') {
+            return back()->with('error', 'Hanya bisa hapus log pengembalian yang sudah selesai.');
+        }
+
+        $borrowing->delete();
+
+        return redirect()->route('borrowings.index')->with('success', 'Log peminjaman berhasil dihapus.');
+    }
 }

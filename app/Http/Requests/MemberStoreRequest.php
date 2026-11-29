@@ -14,9 +14,9 @@ class MemberStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|regex:/^[\pL\s]+$/u',
             'email' => 'required|email|unique:members,email',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|numeric|max:15',
             'address' => 'required|string',
         ];
     }
@@ -25,9 +25,11 @@ class MemberStoreRequest extends FormRequest
     {
         return [
             'name.required' => 'Nama member wajib diisi.',
+            'name.regex' => 'Nama member hanya boleh berisi huruf dan spasi.',
             'email.required' => 'Email wajib diisi.',
             'email.unique' => 'Email sudah terdaftar.',
             'phone.required' => 'Nomor telepon wajib diisi.',
+            'phone.numeric' => 'Nomor telepon harus berupa angka.',
             'address.required' => 'Alamat wajib diisi.',
         ];
     }

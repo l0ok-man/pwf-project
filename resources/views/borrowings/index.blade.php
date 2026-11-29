@@ -25,7 +25,7 @@
         </div>
     @endif
 
-    <div class="table-responsive">
+    <div class="table-responsive mb-5">
         <table class="table table-striped">
             <thead class="table-dark">
                 <tr>
@@ -62,10 +62,15 @@
                         <td>{{ $borrowing->user->name }}</td>
                         <td>
                             @if ($borrowing->status === 'borrowed')
-                                <form action="{{ route('borrowings.return', $borrowing) }}" method="POST" style="display:inline;">
+                                <form action="{{ route('borrowings.confirmReturn', $borrowing) }}" method="POST" style="display:inline;">
                                     @csrf
-                                    @method('PATCH')
                                     <button type="submit" class="btn btn-sm btn-success">Kembalikan</button>
+                                </form>
+                            @elseif ($borrowing->status === 'returned')
+                                <form action="{{ route('borrowings.destroy', $borrowing) }}" method="POST" style="display:inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Yakin hapus log peminjaman ini?')">Hapus</button>
                                 </form>
                             @endif
                         </td>
@@ -79,8 +84,8 @@
         </table>
     </div>
 
-    <div class="d-flex justify-content-center">
-        {{ $borrowings->links() }}
+    <div class="d-flex justify-content-center mt-4">
+        {{ $borrowings->links('vendor.pagination.custom') }}
     </div>
 </div>
 @endsection

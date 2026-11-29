@@ -20,7 +20,7 @@ Route::middleware('auth')->group(function () {
     
     // Nabil - Dashboard & Borrowing
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::resource('borrowings', BorrowingController::class)->except(['edit', 'update', 'destroy']);
+    Route::resource('borrowings', BorrowingController::class)->except(['edit', 'update']);
     Route::get('/borrowings/{borrowing}/return', [BorrowingController::class, 'return'])->name('borrowings.return');
     Route::post('/borrowings/{borrowing}/return', [BorrowingController::class, 'confirmReturn'])->name('borrowings.confirmReturn');
     
